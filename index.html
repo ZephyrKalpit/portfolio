@@ -3,374 +3,433 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kalpit Baduwal — Geomatics Engineering student at Kathmandu University specializing in GIS, Remote Sensing, Photogrammetry, and Spatial Data Science.">
-  <title>Kalpit Baduwal — Geomatics Engineer | Portfolio</title>
+  <meta name="description" content="Kalpit Baduwal — Geomatics Engineer from Lalitpur, Nepal. B.E. in Geomatics Engineering from Kathmandu University. GIS, Remote Sensing, Photogrammetry and WebGIS.">
+  <meta name="theme-color" content="#2A211D">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Kalpit Baduwal — From Lalitpur to Dhulikhel · Geomatics Engineer</title>
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%239E3B26'/><path d='M14 62 L50 34 L86 62 Z' fill='%23E09F2E'/><path d='M24 44 L50 22 L76 44 Z' fill='%23F2E8D5'/><rect x='36' y='62' width='28' height='22' fill='%23F2E8D5'/></svg>">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Yatra+One&display=swap" rel="stylesheet">
 
-  <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <!-- Custom JS -->
   <script src="js/main.js" defer></script>
   <script src="js/map.js" defer></script>
 </head>
 <body>
 
-  <!-- ========== NAVIGATION ========== -->
-  <nav class="nav" id="navbar">
-    <div class="nav__container">
-      <a href="#hero" class="nav__logo">KB</a>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-        <span class="nav__hamburger-line"></span>
-      </button>
-      <ul class="nav__links" id="navLinks">
-        <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#skills" class="nav__link">Skills</a></li>
-        <li><a href="#education" class="nav__link">Education</a></li>
-        <li><a href="#projects" class="nav__link">Projects</a></li>
-        <li><a href="#webgis" class="nav__link">WebGIS</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
-      </ul>
+  <!-- Reusable silhouettes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="pagoda" viewBox="0 0 140 230">
+        <rect x="0" y="210" width="140" height="20"/>
+        <rect x="15" y="192" width="110" height="18"/>
+        <rect x="28" y="176" width="84" height="16"/>
+        <rect x="46" y="140" width="48" height="36"/>
+        <path d="M0 146 Q35 132 70 112 Q105 132 140 146 L126 151 L14 151Z"/>
+        <rect x="52" y="98" width="36" height="18"/>
+        <path d="M14 104 Q42 92 70 74 Q98 92 126 104 L114 109 L26 109Z"/>
+        <rect x="57" y="60" width="26" height="18"/>
+        <path d="M28 66 Q49 56 70 38 Q91 56 112 66 L102 71 L38 71Z"/>
+        <rect x="67" y="14" width="6" height="26"/>
+        <circle cx="70" cy="12" r="6"/>
+      </symbol>
+      <symbol id="shikhara" viewBox="0 0 120 260">
+        <rect x="0" y="240" width="120" height="20"/>
+        <rect x="10" y="222" width="100" height="18"/>
+        <rect x="14" y="190" width="92" height="32"/>
+        <rect x="24" y="165" width="72" height="25"/>
+        <path d="M30 165 C30 110 46 62 60 28 C74 62 90 110 90 165Z"/>
+        <path d="M14 190 C14 166 20 150 26 138 C32 150 38 166 38 190Z"/>
+        <path d="M82 190 C82 166 88 150 94 138 C100 150 106 166 106 190Z"/>
+        <rect x="58" y="8" width="4" height="22"/>
+        <circle cx="60" cy="8" r="5"/>
+      </symbol>
+      <symbol id="house" viewBox="0 0 100 130">
+        <path d="M-6 44 L50 22 L106 44 L100 46 L100 130 L0 130 L0 46Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__mark">Kalpit <em>Baduwal</em></a>
+    <nav aria-label="Chapters">
+      <ol class="nav__chapters">
+        <li><a href="#home" class="nav__link"><span class="nav__num">I</span><span class="nav__label">Lalitpur</span></a></li>
+        <li><a href="#ride" class="nav__link"><span class="nav__num">II</span><span class="nav__label">The Ride</span></a></li>
+        <li><a href="#ku" class="nav__link"><span class="nav__num">III</span><span class="nav__label">KU Years</span></a></li>
+        <li><a href="#toolkit" class="nav__link"><span class="nav__num">IV</span><span class="nav__label">Toolkit</span></a></li>
+        <li><a href="#webgis" class="nav__link"><span class="nav__num">V</span><span class="nav__label">The Map</span></a></li>
+        <li><a href="#next" class="nav__link"><span class="nav__num">VI</span><span class="nav__label">What's Next</span></a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- ========== PROLOGUE: DAWN OVER PATAN ========== -->
+  <section class="hero" id="top">
+    <div class="hero__sky" aria-hidden="true">
+      <div class="hero__sun"></div>
     </div>
-  </nav>
 
-  <!-- ========== HERO SECTION ========== -->
-  <section class="hero" id="hero">
-    <div class="hero__container">
-      <div class="hero__content">
-        <p class="hero__greeting">Hello, I'm</p>
-        <h1 class="hero__name">Kalpit Baduwal</h1>
-        <p class="hero__title">Geomatics Engineer</p>
-        <p class="hero__tagline">Mapping the world with precision — Geomatics Engineering student at Kathmandu University, passionate about GIS, Remote Sensing, and Spatial Data Science.</p>
-
-        <div class="hero__socials">
-          <!-- GitHub -->
-          <a href="https://github.com/zaddykalpit" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="GitHub">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          </a>
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/kalpit-baduwal-87408b249/" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-          <!-- Twitter -->
-          <a href="https://twitter.com/Baduwalkalpit" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="Twitter">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-          </a>
-          <!-- Email -->
-          <a href="mailto:baduwalkalpit967@gmail.com" class="hero__social-link" aria-label="Email">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-          </a>
-        </div>
-
-        <a href="#about" class="hero__cta">
-          Explore My Work
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5"></path><path d="M7 6l5 5 5-5"></path></svg>
+    <div class="hero__inner">
+      <p class="hero__coords">
+        <span class="deva">ललितपुर</span>
+        <span class="mono">27.6727° N · 85.3253° E · 1,330 m</span>
+      </p>
+      <h1 class="hero__name">
+        <span class="hero__line">Kalpit</span>
+        <span class="hero__line hero__line--indent">Baduwal</span>
+      </h1>
+      <p class="hero__lede">
+        A geomatics engineer from Lalitpur, the city of fine arts, brick courtyards and stone water spouts that have been running for more than a thousand years.
+      </p>
+      <div class="hero__meta">
+        <a href="#home" class="hero__cta">
+          Begin the story
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg>
         </a>
-      </div>
-
-      <div class="hero__image-wrapper">
-        <div class="hero__image-frame">
-          <img src="assets/profile.jpg" alt="Kalpit Baduwal — Geomatics Engineer" class="hero__image" loading="eager">
-        </div>
+        <p class="hero__degree mono">B.E. Geomatics Engineering<br>Kathmandu University · 2022–2026</p>
       </div>
     </div>
+
+    <div class="stamp" aria-label="Graduated, Class of 2026">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="stampCircle" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+        <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="3.2" fill="currentColor"><textPath href="#stampCircle">GRADUATED · KATHMANDU UNIVERSITY · </textPath></text>
+        <text x="80" y="76" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="20" fill="currentColor">Class of</text>
+        <text x="80" y="100" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="26" fill="currentColor">2026</text>
+      </svg>
+    </div>
+
+    <svg class="hero__skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="skyline-far">
+        <use href="#house" x="-10" y="150" width="90" height="150"/>
+        <use href="#house" x="70" y="170" width="80" height="130"/>
+        <use href="#pagoda" x="150" y="90" width="120" height="210"/>
+        <use href="#house" x="262" y="160" width="90" height="140"/>
+        <use href="#house" x="520" y="175" width="80" height="125"/>
+        <use href="#house" x="900" y="165" width="90" height="135"/>
+        <use href="#pagoda" x="1010" y="110" width="105" height="190"/>
+        <use href="#house" x="1240" y="160" width="100" height="140"/>
+        <use href="#house" x="1330" y="175" width="120" height="125"/>
+      </g>
+      <g class="skyline-near">
+        <use href="#house" x="330" y="190" width="110" height="110"/>
+        <use href="#pagoda" x="420" y="40" width="150" height="260"/>
+        <use href="#house" x="560" y="200" width="90" height="100"/>
+        <use href="#shikhara" x="640" y="30" width="125" height="270"/>
+        <use href="#house" x="760" y="195" width="100" height="105"/>
+        <use href="#pagoda" x="840" y="80" width="130" height="220"/>
+        <use href="#house" x="1110" y="205" width="140" height="95"/>
+        <rect x="0" y="286" width="1440" height="14"/>
+      </g>
+      <g class="skyline-windows">
+        <rect x="360" y="240" width="10" height="14"/><rect x="398" y="252" width="10" height="14"/>
+        <rect x="578" y="246" width="8" height="12"/><rect x="790" y="238" width="10" height="14"/>
+        <rect x="824" y="256" width="10" height="14"/><rect x="1150" y="246" width="10" height="13"/>
+        <rect x="1196" y="258" width="10" height="13"/><rect x="1272" y="218" width="9" height="12"/>
+        <rect x="20" y="230" width="9" height="12"/><rect x="292" y="222" width="9" height="12"/>
+      </g>
+    </svg>
   </section>
 
-  <!-- ========== ABOUT SECTION ========== -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title">About Me</h2>
-        <div class="section__accent"></div>
-      </div>
-      <div class="about__content fade-in">
-        <p class="about__bio">
-          I'm a 7th semester Geomatics Engineering student at Kathmandu University, Dhulikhel, Kavre. My journey in geomatics has equipped me with a deep understanding of spatial data acquisition, analysis, and visualization. I specialize in Geographic Information Systems (GIS), Remote Sensing, Photogrammetry, and Geodesy. Beyond technical expertise, I'm passionate about leveraging geospatial technology to solve real-world challenges — from urban planning and disaster management to environmental monitoring.
+  <div class="dhaka" aria-hidden="true"></div>
+
+  <!-- ========== CHAPTER I: HOME ========== -->
+  <section class="chapter home" id="home">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">Chapter I</span>
+      <h2 class="chapter__title"><span class="deva">घर</span> Home, in the old city</h2>
+    </header>
+
+    <div class="home__grid">
+      <figure class="polaroid reveal">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/profile.jpg" alt="Portrait of Kalpit Baduwal" width="768" height="1024" loading="lazy">
+        <figcaption>Fig. 1 — The author, before four years of field camps.</figcaption>
+      </figure>
+
+      <div class="home__text">
+        <p class="dropcap reveal">
+          Every map has a starting point. Mine is Lalitpur, just across the Bagmati from Kathmandu, where the streets are older than any survey of them. I grew up around Patan's courtyards, temple squares and narrow <em>galli</em>, and learned early that places hold patterns. You just have to learn how to read them.
+        </p>
+        <p class="reveal">
+          School took me through the SEE in 2020 and +2 Science, with Physics, Chemistry and Mathematics, by 2022. Between the equations and walks through the old city, I decided I wanted to measure the world properly.
+        </p>
+        <p class="home__turn reveal">
+          That meant Geomatics. That meant Kathmandu University.<br>
+          And that meant <span class="hl">a bus</span>.
         </p>
       </div>
-      <div class="about__stats fade-in">
-        <div class="about__stat-card">
-          <span class="about__stat-number">7th</span>
-          <span class="about__stat-label">Semester</span>
-        </div>
-        <div class="about__stat-card">
-          <span class="about__stat-number">15+</span>
-          <span class="about__stat-label">Projects</span>
-        </div>
-        <div class="about__stat-card">
-          <span class="about__stat-number">4+</span>
-          <span class="about__stat-label">Years of Study</span>
+
+      <aside class="fieldnote reveal" aria-label="Field note">
+        <p class="mono fieldnote__label">Field note · Patan</p>
+        <p>Patan Durbar Square has a dense cluster of tiered Newar temples. I spent years looking at those roofs before I ever learned what a contour line was.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER II: THE RIDE ========== -->
+  <section class="ride" id="ride">
+    <header class="chapter__head chapter__head--ride reveal">
+      <span class="chapter__num">Chapter II</span>
+      <h2 class="chapter__title"><span class="deva">यात्रा</span> The ride to Dhulikhel</h2>
+      <p class="chapter__sub">Lagankhel to Kathmandu University. About 31 km along the Araniko Highway, over the valley rim and out of Kathmandu. Scroll to ride along.</p>
+    </header>
+
+    <div class="ride__track" id="rideTrack">
+      <div class="ride__stage">
+        <svg class="ride__scene" id="rideScene" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated bus route from Lalitpur to Dhulikhel">
+          <defs>
+            <linearGradient id="rideSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E9D3B0"/>
+              <stop offset="1" stop-color="#F2E8D5"/>
+            </linearGradient>
+          </defs>
+          <rect x="-1000" y="-1200" width="3600" height="1500" fill="#E9D3B0"/>
+          <rect x="-1000" y="0" width="3600" height="700" fill="url(#rideSky)"/>
+          <circle class="ride__sun" cx="1320" cy="120" r="54" fill="#E09F2E" opacity=".85"/>
+
+          <!-- Himalaya: rises as we near Dhulikhel -->
+          <g class="ride__himal" id="rideHimal">
+            <path d="M780 330 L860 250 L900 275 L980 170 L1030 220 L1080 190 L1160 110 L1220 180 L1270 150 L1350 70 L1420 160 L1470 130 L1540 200 L1600 170 L1700 250 L1700 330Z" fill="#BFC3BF"/>
+            <path d="M960 196 L980 170 L1000 192 L990 188 L980 198Z M1135 140 L1160 110 L1186 146 L1172 140 L1160 150 L1148 138Z M1322 104 L1350 70 L1380 112 L1364 104 L1350 116 L1336 102Z M1455 146 L1470 130 L1490 152 L1478 148Z" fill="#F7F3EA"/>
+          </g>
+
+          <!-- Hills -->
+          <path d="M-400 360 C-100 300 120 330 300 300 C480 270 640 320 820 290 C1000 260 1200 300 1400 270 C1560 250 1800 280 2000 270 L2000 1600 L-400 1600Z" fill="#7C8A6A"/>
+          <path d="M-400 420 C-120 380 160 410 380 370 C600 330 760 390 980 350 C1180 314 1380 350 1600 330 C1760 316 1900 330 2000 330 L2000 1600 L-400 1600Z" fill="#55684F"/>
+          <path d="M-400 520 C-100 480 200 500 500 470 C780 444 1000 500 1300 470 C1500 452 1800 470 2000 470 L2000 1600 L-400 1600Z" fill="#2E4A3B"/>
+
+          <!-- Road -->
+          <path id="roadBed" d="M-40 500 C160 500 230 420 400 430 S 690 520 860 470 S 1110 360 1270 385 S 1500 420 1660 380" fill="none" stroke="#3A2F28" stroke-width="34" stroke-linecap="round"/>
+          <path id="road" d="M-40 500 C160 500 230 420 400 430 S 690 520 860 470 S 1110 360 1270 385 S 1500 420 1660 380" fill="none" stroke="#F2E8D5" stroke-width="2.5" stroke-dasharray="14 14" opacity=".7"/>
+          <path id="roadDone" d="M-40 500 C160 500 230 420 400 430 S 690 520 860 470 S 1110 360 1270 385 S 1500 420 1660 380" fill="none" stroke="#E09F2E" stroke-width="5" stroke-linecap="round"/>
+
+          <g id="rideStops"></g>
+
+          <!-- The bus -->
+          <g id="bus">
+            <g class="bus__body" transform="translate(-66 -64)">
+              <!-- roof rack + luggage -->
+              <rect x="14" y="0" width="98" height="4" rx="2" fill="#3A2F28"/>
+              <rect x="22" y="-9" width="22" height="10" rx="2" fill="#2E4A3B"/>
+              <rect x="48" y="-7" width="16" height="8" rx="2" fill="#9E3B26"/>
+              <rect x="70" y="-11" width="26" height="12" rx="2" fill="#B88A4A"/>
+              <!-- body -->
+              <path d="M6 6 H112 Q126 6 128 22 L132 44 Q132 54 122 54 H6 Q2 54 2 48 V10 Q2 6 6 6Z" fill="#E09F2E"/>
+              <rect x="2" y="34" width="130" height="8" fill="#9E3B26"/>
+              <rect x="2" y="43" width="130" height="2.5" fill="#2E4A3B"/>
+              <!-- windows -->
+              <g fill="#2A211D">
+                <rect x="10" y="12" width="16" height="16" rx="2"/>
+                <rect x="30" y="12" width="16" height="16" rx="2"/>
+                <rect x="50" y="12" width="16" height="16" rx="2"/>
+                <rect x="70" y="12" width="16" height="16" rx="2"/>
+                <rect x="90" y="12" width="14" height="16" rx="2"/>
+                <path d="M108 12 H116 Q122 12 124 20 L126 30 H108Z"/>
+              </g>
+              <circle cx="38" cy="20" r="3.4" fill="#F2E8D5" opacity=".8"/>
+              <text x="58" y="41" text-anchor="middle" font-family="Yatra One, serif" font-size="8.5" fill="#F2E8D5">शुभ यात्रा</text>
+              <circle cx="129" cy="48" r="2.6" fill="#F7F3EA"/>
+              <!-- wheels -->
+              <g class="bus__wheel" transform="translate(30 56)"><circle r="10" fill="#231E1A"/><circle r="4" fill="#B8AFA2"/><rect x="-1" y="-9" width="2" height="5" fill="#B8AFA2"/></g>
+              <g class="bus__wheel" transform="translate(104 56)"><circle r="10" fill="#231E1A"/><circle r="4" fill="#B8AFA2"/><rect x="-1" y="-9" width="2" height="5" fill="#B8AFA2"/></g>
+            </g>
+          </g>
+        </svg>
+
+        <div class="ride__panel">
+          <div class="ticket" aria-hidden="true">
+            <span class="ticket__from deva">ललितपुर</span>
+            <span class="ticket__arrow">→</span>
+            <span class="ticket__to deva">धुलिखेल</span>
+            <span class="ticket__km mono" id="rideKm">0.0 km</span>
+          </div>
+
+          <ol class="stops" id="stopList">
+            <li class="stop" data-at="0.03" data-km="0">
+              <p class="stop__name"><span class="deva">लगनखेल</span> Lagankhel, Lalitpur</p>
+              <p class="stop__text">The conductor hangs out of the door shouting <em>"Dhulikhel, Dhulikhel!"</em> One backpack, one window seat, four years ahead.</p>
+            </li>
+            <li class="stop" data-at="0.22" data-km="6">
+              <p class="stop__name"><span class="deva">कोटेश्वर</span> Koteshwor</p>
+              <p class="stop__text">Horns, dust and the ring road. The Araniko Highway begins here, heading east out of the valley.</p>
+            </li>
+            <li class="stop" data-at="0.42" data-km="15">
+              <p class="stop__name"><span class="deva">सूर्यविनायक</span> Suryabinayak, Bhaktapur</p>
+              <p class="stop__text">The road starts to climb. Behind us, Kathmandu flattens into a grey-brown map of itself.</p>
+            </li>
+            <li class="stop" data-at="0.60" data-km="20">
+              <p class="stop__name"><span class="deva">साँगा</span> Sanga</p>
+              <p class="stop__text">Over the rim of the valley, under the gaze of the giant Kailashnath Mahadev statue. The air gets cooler and the hills turn green.</p>
+            </li>
+            <li class="stop" data-at="0.78" data-km="26">
+              <p class="stop__name"><span class="deva">बनेपा</span> Banepa</p>
+              <p class="stop__text">A busy market town, and almost there. Someone always gets off here with a sack of vegetables.</p>
+            </li>
+            <li class="stop" data-at="0.95" data-km="31">
+              <p class="stop__name"><span class="deva">धुलिखेल</span> Dhulikhel, Kathmandu University</p>
+              <p class="stop__text">The bus lets us off below the ridge. On a clear morning the Himalaya lines up across the northern sky. This is where the studying starts.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== SKILLS SECTION ========== -->
-  <section class="section skills" id="skills">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title">Technical Skills</h2>
-        <div class="section__accent"></div>
-      </div>
-      <div class="skills__grid">
-        <!-- GIS & Remote Sensing -->
-        <div class="skills__card fade-in">
-          <div class="skills__card-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <h3 class="skills__card-title">GIS & Remote Sensing</h3>
-          <div class="skills__tags">
-            <span class="skills__tag">QGIS</span>
-            <span class="skills__tag">ArcGIS Pro</span>
-            <span class="skills__tag">Google Earth Engine</span>
-            <span class="skills__tag">ERDAS Imagine</span>
-            <span class="skills__tag">Remote Sensing</span>
-            <span class="skills__tag">Photogrammetry</span>
-            <span class="skills__tag">Cartography</span>
-          </div>
-        </div>
+  <!-- ========== CHAPTER III: KU YEARS ========== -->
+  <section class="chapter ku" id="ku">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">Chapter III</span>
+      <h2 class="chapter__title"><span class="deva">काठमाडौं विश्वविद्यालय</span> Four years on the ridge</h2>
+      <p class="chapter__sub">B.E. in Geomatics Engineering, Kathmandu University, Dhulikhel, Kavre · <span class="mono">27.6194° N · 85.5388° E</span></p>
+    </header>
 
-        <!-- Web Technologies -->
-        <div class="skills__card fade-in">
-          <div class="skills__card-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
-          </div>
-          <h3 class="skills__card-title">Web Technologies</h3>
-          <div class="skills__tags">
-            <span class="skills__tag">HTML5</span>
-            <span class="skills__tag">CSS3</span>
-            <span class="skills__tag">JavaScript</span>
-            <span class="skills__tag">Leaflet.js</span>
-            <span class="skills__tag">OpenLayers</span>
-            <span class="skills__tag">GeoServer</span>
-            <span class="skills__tag">MapLibre GL</span>
-          </div>
+    <div class="years">
+      <article class="year reveal">
+        <div class="year__num" aria-hidden="true">01</div>
+        <div class="year__body">
+          <p class="year__tag mono">2022 · Year one</p>
+          <h3 class="year__title">Learning to measure</h3>
+          <p>Engineering foundations: mathematics, physics, programming and drawing. Then came the first hours behind a level and a theodolite, and the discovery that a few millimetres matter a great deal.</p>
         </div>
+      </article>
 
-        <!-- Programming & Analysis -->
-        <div class="skills__card fade-in">
-          <div class="skills__card-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9z"></path><path d="M9 1v3"></path><path d="M15 1v3"></path><path d="M9 20v3"></path><path d="M15 20v3"></path><path d="M20 9h3"></path><path d="M20 14h3"></path><path d="M1 9h3"></path><path d="M1 14h3"></path></svg>
-          </div>
-          <h3 class="skills__card-title">Programming & Analysis</h3>
-          <div class="skills__tags">
-            <span class="skills__tag">Python</span>
-            <span class="skills__tag">R</span>
-            <span class="skills__tag">C++</span>
-            <span class="skills__tag">MATLAB</span>
-            <span class="skills__tag">NumPy</span>
-            <span class="skills__tag">Pandas</span>
-            <span class="skills__tag">GeoPandas</span>
-            <span class="skills__tag">Rasterio</span>
+      <article class="year year--right reveal">
+        <div class="year__num" aria-hidden="true">02</div>
+        <div class="year__body">
+          <p class="year__tag mono">2023 · Year two</p>
+          <h3 class="year__title">The Earth is not a sphere</h3>
+          <p>Surveying and geodesy: datums, projections, and why the ground never quite matches the paper. Field camps meant long days with a total station and longer nights reducing the data.</p>
+          <div class="plate">
+            <p class="plate__no mono">Plate A · Field project</p>
+            <h4 class="plate__title">Topographic Survey &amp; Mapping</h4>
+            <p>A total station survey of a university campus area, processed into detailed topographic maps in AutoCAD and QGIS.</p>
+            <p class="plate__tags mono">Surveying · AutoCAD · QGIS</p>
           </div>
         </div>
+      </article>
 
-        <!-- Database & Spatial DB -->
-        <div class="skills__card fade-in">
-          <div class="skills__card-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-          </div>
-          <h3 class="skills__card-title">Database & Spatial DB</h3>
-          <div class="skills__tags">
-            <span class="skills__tag">PostgreSQL</span>
-            <span class="skills__tag">PostGIS</span>
-            <span class="skills__tag">MySQL</span>
-            <span class="skills__tag">SQLite</span>
-            <span class="skills__tag">SpatiaLite</span>
-            <span class="skills__tag">SQL</span>
+      <article class="year reveal">
+        <div class="year__num" aria-hidden="true">03</div>
+        <div class="year__body">
+          <p class="year__tag mono">2024 · Year three</p>
+          <h3 class="year__title">Seeing from above</h3>
+          <p>Photogrammetry, remote sensing and GIS. I went from standing on the ground measuring it to reading it from satellite pixels, and found that the hills around Dhulikhel look very different in near-infrared.</p>
+          <div class="plate">
+            <p class="plate__no mono">Plate B · Remote sensing</p>
+            <h4 class="plate__title">Land Use / Land Cover Analysis, Kavre</h4>
+            <p>Supervised classification of satellite imagery for Kavre district in ERDAS Imagine and QGIS, mapping forest, farmland, settlement and water.</p>
+            <p class="plate__tags mono">Remote Sensing · ERDAS · QGIS · Classification</p>
           </div>
         </div>
-      </div>
+      </article>
+
+      <article class="year year--right reveal">
+        <div class="year__num" aria-hidden="true">04</div>
+        <div class="year__body">
+          <p class="year__tag mono">2025 – 2026 · Year four</p>
+          <h3 class="year__title">Putting maps on the web</h3>
+          <p>Cadastral mapping, Web GIS and spatial databases, then a final stretch of projects that brought everything together. The last bus ride home was a graduate's.</p>
+          <div class="plate">
+            <p class="plate__no mono">Plate C · Web GIS</p>
+            <h4 class="plate__title">Nepal Districts WebGIS Dashboard</h4>
+            <p>An interactive choropleth of Nepal's 77 districts built with Leaflet.js, with hover details and population density from the 2021 census.</p>
+            <p class="plate__tags mono">Leaflet.js · JavaScript · GeoJSON</p>
+            <a href="#webgis" class="plate__link">Open it in Chapter V →</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ========== EDUCATION & EXPERIENCE ========== -->
-  <section class="section education" id="education">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title">Education & Experience</h2>
-        <div class="section__accent"></div>
+  <!-- ========== CHAPTER IV: TOOLKIT ========== -->
+  <section class="chapter toolkit" id="toolkit">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">Chapter IV</span>
+      <h2 class="chapter__title"><span class="deva">औजार</span> What I carried out of KU</h2>
+    </header>
+
+    <dl class="kit">
+      <div class="kit__row reveal">
+        <dt>GIS &amp; Remote Sensing</dt>
+        <dd>QGIS · ArcGIS Pro · Google Earth Engine · ERDAS Imagine · Photogrammetry · Cartography</dd>
       </div>
-      <div class="timeline">
-        <div class="timeline__line"></div>
-
-        <!-- Timeline Item 1 -->
-        <div class="timeline__item timeline__item--left fade-in">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card">
-            <span class="timeline__date">2022 – Present</span>
-            <h3 class="timeline__title">B.E. in Geomatics Engineering</h3>
-            <p class="timeline__institution">Kathmandu University, Dhulikhel, Kavre</p>
-            <p class="timeline__description">Currently in 7th semester. Coursework includes Geodesy, GIS, Remote Sensing, Photogrammetry, Surveying, Cadastral Mapping, and Web GIS.</p>
-          </div>
-        </div>
-
-        <!-- Timeline Item 2 -->
-        <div class="timeline__item timeline__item--right fade-in">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card">
-            <span class="timeline__date">2020 – 2022</span>
-            <h3 class="timeline__title">Higher Secondary Education (+2 Science)</h3>
-            <p class="timeline__description">Completed higher secondary education with focus on Physics, Chemistry, and Mathematics.</p>
-          </div>
-        </div>
-
-        <!-- Timeline Item 3 -->
-        <div class="timeline__item timeline__item--left fade-in">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card">
-            <span class="timeline__date">2020</span>
-            <h3 class="timeline__title">SEE (Secondary Education Examination)</h3>
-            <p class="timeline__description">Completed secondary education with distinction.</p>
-          </div>
-        </div>
+      <div class="kit__row reveal">
+        <dt>Web mapping</dt>
+        <dd>Leaflet.js · OpenLayers · MapLibre GL · GeoServer · HTML · CSS · JavaScript</dd>
       </div>
+      <div class="kit__row reveal">
+        <dt>Code &amp; analysis</dt>
+        <dd>Python · GeoPandas · Rasterio · NumPy · Pandas · R · MATLAB · C++</dd>
+      </div>
+      <div class="kit__row reveal">
+        <dt>Spatial data</dt>
+        <dd>PostgreSQL · PostGIS · MySQL · SQLite · SpatiaLite · SQL</dd>
+      </div>
+      <div class="kit__row reveal">
+        <dt>In the field</dt>
+        <dd>Total station · Levelling · Topographic &amp; cadastral survey · Geodesy</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ========== CHAPTER V: THE MAP ========== -->
+  <section class="chapter webgis" id="webgis">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">Chapter V</span>
+      <h2 class="chapter__title"><span class="deva">नक्सा</span> The whole country, district by district</h2>
+      <p class="chapter__sub">Hover over any of Nepal's 77 districts to see its population, area, density and literacy rate, or click to zoom in. Data from the Nepal Census 2021. Lalitpur is the small, dark one near the middle.</p>
+    </header>
+
+    <div class="webgis__frame reveal">
+      <div id="map" aria-label="Interactive map of Nepal's districts"></div>
+    </div>
+    <p class="webgis__note mono reveal">GeoJSON simplified with Mapshaper (Douglas–Peucker, 5% retention) for fast loading on the web.</p>
+  </section>
+
+  <!-- ========== CHAPTER VI: WHAT'S NEXT ========== -->
+  <section class="chapter next" id="next">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">Chapter VI</span>
+      <h2 class="chapter__title"><span class="deva">दीक्षान्त</span> End of the line, start of the map</h2>
+    </header>
+
+    <div class="next__grid">
+      <div class="next__text reveal">
+        <p class="next__big">Four years, eight semesters, more than fifteen projects, and a lot of bus tickets.</p>
+        <p>I've finished my Bachelor's in Geomatics Engineering and I'm looking for the next route: GIS, remote sensing, WebGIS or spatial data work, in Nepal or anywhere the problems are interesting. If you're working on something that needs good maps, I'd like to hear about it.</p>
+      </div>
+
+      <ul class="contacts reveal">
+        <li><a href="mailto:baduwalkalpit967@gmail.com"><span class="contacts__k mono">Email</span><span class="contacts__v">baduwalkalpit967@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/kalpit-baduwal-87408b249/" target="_blank" rel="noopener noreferrer"><span class="contacts__k mono">LinkedIn</span><span class="contacts__v">Kalpit Baduwal</span></a></li>
+        <li><a href="https://github.com/zaddykalpit" target="_blank" rel="noopener noreferrer"><span class="contacts__k mono">GitHub</span><span class="contacts__v">@zaddykalpit</span></a></li>
+        <li><a href="https://twitter.com/Baduwalkalpit" target="_blank" rel="noopener noreferrer"><span class="contacts__k mono">Twitter</span><span class="contacts__v">@Baduwalkalpit</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ========== PROJECTS SECTION ========== -->
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title">Featured Projects</h2>
-        <div class="section__accent"></div>
-      </div>
-      <div class="projects__grid">
-        <!-- Project 1 -->
-        <div class="projects__card fade-in">
-          <div class="projects__card-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-          </div>
-          <h3 class="projects__card-title">Land Use Land Cover Analysis</h3>
-          <p class="projects__card-description">Classified satellite imagery using supervised classification techniques in ERDAS Imagine and QGIS for Kavre district.</p>
-          <div class="projects__card-tags">
-            <span class="projects__tag">Remote Sensing</span>
-            <span class="projects__tag">QGIS</span>
-            <span class="projects__tag">Classification</span>
-          </div>
-        </div>
+  </main>
 
-        <!-- Project 2 -->
-        <div class="projects__card fade-in">
-          <div class="projects__card-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-          </div>
-          <h3 class="projects__card-title">Topographic Survey & Mapping</h3>
-          <p class="projects__card-description">Conducted total station survey and produced detailed topographic maps using AutoCAD and QGIS for a university campus area.</p>
-          <div class="projects__card-tags">
-            <span class="projects__tag">Surveying</span>
-            <span class="projects__tag">AutoCAD</span>
-            <span class="projects__tag">QGIS</span>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="projects__card fade-in">
-          <div class="projects__card-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M6.34 6.34l11.32 11.32"></path></svg>
-          </div>
-          <h3 class="projects__card-title">WebGIS Dashboard</h3>
-          <p class="projects__card-description">Interactive choropleth map of Nepal's administrative data built with Leaflet.js, featuring real-time hover info and population density visualization.</p>
-          <div class="projects__card-tags">
-            <span class="projects__tag">Leaflet.js</span>
-            <span class="projects__tag">JavaScript</span>
-            <span class="projects__tag">GeoJSON</span>
-          </div>
-          <a href="#webgis" class="projects__card-link">View Live ↓</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WEBGIS DASHBOARD ========== -->
-  <section class="section webgis" id="webgis">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title section__title--light">Interactive WebGIS Dashboard</h2>
-        <p class="webgis__subtitle">Nepal Districts — Administrative Data Explorer</p>
-        <div class="section__accent section__accent--light"></div>
-      </div>
-      <p class="webgis__description fade-in">
-        Explore Nepal's 77 districts through an interactive choropleth map. Hover over any district to see detailed administrative statistics including population, area, and literacy rate. Data sourced from Nepal Census 2021.
-      </p>
-      <div class="webgis__map-wrapper fade-in">
-        <div id="map" style="height: 550px; width: 100%; border-radius: 12px;"></div>
-      </div>
-      <p class="webgis__note fade-in">
-        GeoJSON preprocessed and simplified using Mapshaper (Douglas-Peucker algorithm, 5% retention) for optimal web performance.
-      </p>
-    </div>
-  </section>
-
-  <!-- ========== CONTACT SECTION ========== -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__title">Get In Touch</h2>
-        <div class="section__accent"></div>
-      </div>
-      <p class="contact__subtitle fade-in">Have a project in mind or want to collaborate? Feel free to reach out.</p>
-      <div class="contact__grid fade-in">
-        <!-- Email -->
-        <a href="mailto:baduwalkalpit967@gmail.com" class="contact__card">
-          <div class="contact__card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-          </div>
-          <h3 class="contact__card-platform">Email</h3>
-          <p class="contact__card-handle">baduwalkalpit967@gmail.com</p>
-        </a>
-
-        <!-- GitHub -->
-        <a href="https://github.com/zaddykalpit" target="_blank" rel="noopener noreferrer" class="contact__card">
-          <div class="contact__card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          </div>
-          <h3 class="contact__card-platform">GitHub</h3>
-          <p class="contact__card-handle">@zaddykalpit</p>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/kalpit-baduwal-87408b249/" target="_blank" rel="noopener noreferrer" class="contact__card">
-          <div class="contact__card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </div>
-          <h3 class="contact__card-platform">LinkedIn</h3>
-          <p class="contact__card-handle">Kalpit Baduwal</p>
-        </a>
-
-        <!-- Twitter -->
-        <a href="https://twitter.com/Baduwalkalpit" target="_blank" rel="noopener noreferrer" class="contact__card">
-          <div class="contact__card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-          </div>
-          <h3 class="contact__card-platform">Twitter</h3>
-          <p class="contact__card-handle">@Baduwalkalpit</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
+  <div class="dhaka" aria-hidden="true"></div>
   <footer class="footer">
-    <div class="container">
-      <p class="footer__copyright">&copy; 2026 Kalpit Baduwal. All rights reserved.</p>
-      <p class="footer__note">Built with passion and Leaflet.js</p>
-    </div>
+    <p class="footer__thanks"><span class="deva">धन्यवाद</span> Thanks for riding along.</p>
+    <p class="mono footer__small">&copy; 2026 Kalpit Baduwal · Lalitpur, Nepal</p>
   </footer>
 
 </body>

@@ -1,182 +1,170 @@
 /* ============================================
-   Kalpit Baduwal — Portfolio Main JS
+   Kalpit Baduwal — story interactions
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const nav = document.querySelector('nav');
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
-  const sections = document.querySelectorAll('section[id]');
+  /* ---------- Nav state + reading progress ---------- */
+  const nav = document.getElementById('nav');
+  const hero = document.querySelector('.hero');
+  const bar = document.getElementById('progressBar');
 
-  /* ------------------------------------------
-     1. Navigation Scroll Effect
-     ------------------------------------------ */
-  const handleNavScroll = () => {
-    if (window.scrollY > 50) {
-      nav.classList.add('nav-scrolled');
-    } else {
-      nav.classList.remove('nav-scrolled');
-    }
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-solid', y > hero.offsetHeight - 80);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
   };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  window.addEventListener('scroll', handleNavScroll, { passive: true });
-  handleNavScroll(); // run once on load
-
-  /* ------------------------------------------
-     2. Mobile Menu Toggle
-     ------------------------------------------ */
-  if (navToggle) {
-    navToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      nav.classList.toggle('nav-open');
+  /* ---------- Active chapter in nav ---------- */
+  const links = document.querySelectorAll('.nav__link');
+  const chapterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${entry.target.id}`));
     });
-  }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#home, #ride, #ku, #toolkit, #webgis, #next').forEach((s) => chapterObserver.observe(s));
 
-  // Close menu when a nav link is clicked
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('nav-open');
-    });
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (nav.classList.contains('nav-open') && !nav.contains(e.target)) {
-      nav.classList.remove('nav-open');
-    }
-  });
-
-  /* ------------------------------------------
-     3. Smooth Scroll
-     ------------------------------------------ */
-  const NAV_HEIGHT = 80;
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href');
-      if (targetId === '#') return;
-
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-
-      const top = target.getBoundingClientRect().top + window.pageYOffset - NAV_HEIGHT;
-
-      window.scrollTo({
-        top,
-        behavior: 'smooth',
-      });
-    });
-  });
-
-  /* ------------------------------------------
-     4. Scroll Reveal Animations
-     ------------------------------------------ */
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target); // animate once
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  document.querySelectorAll('.fade-in').forEach((el) => {
-    revealObserver.observe(el);
-  });
-
-  /* ------------------------------------------
-     5. Active Nav Link Highlighting
-     ------------------------------------------ */
-  const activeLinkObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${id}`) {
-              link.classList.add('active');
-            }
-          });
-        }
-      });
-    },
-    {
-      rootMargin: `-${NAV_HEIGHT + 1}px 0px -40% 0px`,
-      threshold: 0,
-    }
-  );
-
-  sections.forEach((section) => {
-    activeLinkObserver.observe(section);
-  });
-
-  /* ------------------------------------------
-     6. Typing / Counter Animation for Stats
-     ------------------------------------------ */
-  const animateCounter = (el) => {
-    const target = parseInt(el.getAttribute('data-target'), 10);
-    if (isNaN(target)) return;
-
-    const suffix = el.getAttribute('data-suffix') || '';
-    const duration = 2000; // ms
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // ease-out cubic for a satisfying deceleration
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-
-      el.textContent = current.toLocaleString() + suffix;
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
+  /* ---------- Reveal on scroll ---------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        revealObserver.unobserve(entry.target);
       }
-    };
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    requestAnimationFrame(step);
+  /* ---------- Chapter II: the bus ride ---------- */
+  initRide(reduceMotion);
+});
+
+function initRide(reduceMotion) {
+  const ride = document.getElementById('ride');
+  const track = document.getElementById('rideTrack');
+  const scene = document.getElementById('rideScene');
+  const road = document.getElementById('road');
+  const roadDone = document.getElementById('roadDone');
+  const bus = document.getElementById('bus');
+  const wheels = bus ? bus.querySelectorAll('.bus__wheel') : [];
+  const himal = document.getElementById('rideHimal');
+  const stopsLayer = document.getElementById('rideStops');
+  const kmLabel = document.getElementById('rideKm');
+  const stopEls = Array.from(document.querySelectorAll('#stopList .stop'));
+  if (!ride || !road || !bus || !stopEls.length) return;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const L = road.getTotalLength();
+  const START = 0.03;
+  const END = 0.95;
+
+  const stops = stopEls.map((el) => {
+    const nameEl = el.querySelector('.stop__name');
+    const deva = nameEl.querySelector('.deva').textContent.trim();
+    const english = nameEl.textContent.replace(deva, '').trim().split(',')[0];
+    return { el, at: parseFloat(el.dataset.at), km: parseFloat(el.dataset.km), deva, english };
+  });
+
+  // Draw stop markers along the road
+  stops.forEach((s, i) => {
+    const p = road.getPointAtLength(s.at * L);
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'ride-stop');
+    const anchor = i === 0 ? 'start' : i === stops.length - 1 ? 'end' : 'middle';
+    const dx = i === 0 ? -12 : i === stops.length - 1 ? 12 : 0;
+    g.innerHTML =
+      `<line x1="${p.x}" y1="${p.y - 12}" x2="${p.x}" y2="${p.y - 64}"/>` +
+      `<circle cx="${p.x}" cy="${p.y}" r="9"/>` +
+      `<text class="ride-stop__deva" x="${p.x + dx}" y="${p.y - 96}" text-anchor="${anchor}">${s.deva}</text>` +
+      `<text x="${p.x + dx}" y="${p.y - 72}" text-anchor="${anchor}">${s.english.toUpperCase()}</text>`;
+    stopsLayer.appendChild(g);
+    s.marker = g;
+  });
+
+  roadDone.style.strokeDasharray = `${L} ${L}`;
+
+  const kmAt = (t) => {
+    if (t <= stops[0].at) return stops[0].km;
+    for (let i = 1; i < stops.length; i++) {
+      if (t <= stops[i].at) {
+        const a = stops[i - 1], b = stops[i];
+        return a.km + ((t - a.at) / (b.at - a.at)) * (b.km - a.km);
+      }
+    }
+    return stops[stops.length - 1].km;
   };
 
-  const statsObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const counters = entry.target.querySelectorAll('[data-target]');
-          counters.forEach((counter) => animateCounter(counter));
-          statsObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
+  let lastActive = -1;
 
-  const statsSection = document.querySelector('.stats, #stats, [data-stats]');
-  if (statsSection) {
-    statsObserver.observe(statsSection);
+  function render(progress) {
+    const t = START + progress * (END - START);
+    const len = t * L;
+    const p = road.getPointAtLength(len);
+    const ahead = road.getPointAtLength(Math.min(len + 6, L));
+    const angle = Math.atan2(ahead.y - p.y, ahead.x - p.x) * 180 / Math.PI;
+    const bob = reduceMotion ? 0 : Math.sin(len / 9) * 1.2;
+
+    bus.setAttribute('transform', `translate(${p.x} ${p.y - 10 + bob}) rotate(${angle})`);
+    const spin = (len / 10) * (180 / Math.PI);
+    wheels.forEach((w, i) => w.setAttribute('transform', `translate(${i === 0 ? 30 : 104} 56) rotate(${spin})`));
+
+    roadDone.style.strokeDashoffset = `${L - len}`;
+
+    // Himalaya rises as Dhulikhel approaches
+    const h = Math.min(Math.max((t - 0.5) / 0.42, 0), 1);
+    himal.setAttribute('transform', `translate(0 ${(1 - h) * 170})`);
+
+    // Current stop
+    let active = 0;
+    stops.forEach((s, i) => {
+      const passed = t >= s.at - 0.015;
+      s.marker.classList.toggle('is-passed', passed);
+      if (passed) active = i;
+    });
+    if (active !== lastActive) {
+      stops.forEach((s, i) => s.el.classList.toggle('is-active', i === active));
+      lastActive = active;
+    }
+    kmLabel.textContent = `≈ ${kmAt(t).toFixed(1)} km`;
+
+    // Camera follows the bus on narrow screens
+    const vw = window.innerWidth;
+    if (vw < 900) {
+      const stage = scene.getBoundingClientRect();
+      const aspect = stage.width / Math.max(stage.height, 1);
+      const vbW = Math.min(1600, Math.max(620, 600 * aspect));
+      const x = Math.min(Math.max(p.x - vbW * 0.5, 0), 1600 - vbW);
+      scene.setAttribute('viewBox', `${x.toFixed(1)} 0 ${vbW.toFixed(1)} 600`);
+    } else if (scene.getAttribute('viewBox') !== '0 0 1600 600') {
+      scene.setAttribute('viewBox', '0 0 1600 600');
+    }
   }
 
-  // Also observe individual stat elements in case they're scattered
-  document.querySelectorAll('.stat-number, .counter').forEach((el) => {
-    const individualObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            individualObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    individualObserver.observe(el);
-  });
-});
+  if (reduceMotion) {
+    ride.classList.add('is-static');
+    render(1);
+    stops.forEach((s) => s.el.classList.add('is-active'));
+    return;
+  }
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const rect = track.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const progress = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 0;
+    render(progress);
+  };
+  const request = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  };
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+}
